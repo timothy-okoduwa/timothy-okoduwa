@@ -2,40 +2,54 @@
 
 const project = [
   {
+    name: "InkClash",
+    domain: "inkkclash.vercel.app",
+    description:
+      "3D physics pen-fighting game on a classroom desk — flick, clash, and take their pen.",
+    link: "https://inkkclash.vercel.app/",
+    type: "3D Web Game / Multiplayer",
+    github: "",
+    npm: "",
+    featured: true,
+  },
+  {
     name: "Freedom",
     domain: "usefreedom.top",
     description:
-      "An automatic execution engine for Mac. Plan once, start your day, and let Freedom step through your task queue with zero decision fatigue and a calm floating presence.",
+      "An automatic execution engine for Mac that steps through your task queue with zero decision fatigue.",
     link: "https://www.usefreedom.top/",
     type: "macOS App / Productivity Engine",
     github: "https://github.com/timothy-okoduwa/freedom",
+    npm: "",
     featured: true,
   },
   {
     name: "Cloak",
     domain: "usecloak.top",
     description:
-      "End-to-end encrypted secret management for engineering teams. Replaces shared .env files with zero-disk CLI runtime process injection, environment diffing, and audit logging.",
+      "End-to-end encrypted secret management for engineering teams with zero-disk CLI runtime injection.",
     link: "https://usecloak.top/",
     type: "Security / Developer Tool & CLI",
     github: "https://github.com/timothy-okoduwa/usecloak",
+    npm: "",
     featured: true,
   },
   {
     name: "Canvoo",
     domain: "canvoo.vercel.app",
     description:
-      "A browser-first, open-source graphic design tool — no login required. Canvas presets, full Google Fonts integration, freehand vector drawing, Unsplash image search, and instant PNG/SVG export.",
+      "Browser-first open-source graphic design tool with vector drawing, Google Fonts, and instant exports.",
     link: "https://canvoo.vercel.app/",
     type: "Open Source / Design Tool",
     github: "https://github.com/timothy-okoduwa/Canvo",
+    npm: "",
     featured: true,
   },
   {
     name: "VaultEnv",
     domain: "vaultenvv.vercel.app",
     description:
-      "CLI tool for end-to-end encrypted .env backups across machines. BIP-39 recovery phrases with AES-256-GCM encryption at 600k PBKDF2 iterations. Zero-knowledge architecture.",
+      "Encrypted .env backup CLI across machines using BIP-39 recovery phrases and zero-knowledge storage.",
     link: "https://vaultenvv.vercel.app/",
     type: "Open Source / Developer Tool & CLI",
     github: "https://github.com/timothy-okoduwa/vaultenv",
@@ -46,18 +60,18 @@ const project = [
     name: "ChatWot",
     domain: "chatwot.vercel.app",
     description:
-      "Live chat SaaS that lets businesses embed a real-time customer chat widget with a single script tag. Features instant messaging, visitor tracking, and subscription billing.",
+      "Live chat SaaS that embeds a real-time customer widget on any website with a single script tag.",
     link: "https://chatwot.vercel.app/",
     type: "SaaS / Customer Support & Live Chat",
     github: "",
     npm: "",
-    featured: true,
+    featured: false,
   },
   {
     name: "MailSift",
     domain: "mailsiftt.vercel.app",
     description:
-      "Webmail discovery tool scanning thousands of email domains. Token economy with crypto payments, bulk email import, and structured CSV/PDF report exports.",
+      "Webmail discovery utility scanning email domains with bulk import and CSV/PDF report exports.",
     link: "https://mailsiftt.vercel.app/",
     type: "Developer Utility / Email SaaS",
     github: "",
@@ -68,18 +82,18 @@ const project = [
     name: "ShipMeter",
     domain: "shipmeter.vercel.app",
     description:
-      "Developer productivity SaaS tracking GitHub commits, visualizing coding activity with 365-day heatmaps, language breakdowns, and AI shareable stat cards.",
+      "Developer productivity analytics with 365-day GitHub commit heatmaps and shareable stat cards.",
     link: "https://shipmeter.vercel.app/",
     type: "Developer Productivity / Analytics SaaS",
     github: "https://github.com/timothy-okoduwa/shipmeter",
     npm: "",
-    featured: true,
+    featured: false,
   },
   {
     name: "Markly",
     domain: "marklyy.vercel.app",
     description:
-      "Production-ready habit tracking app with GitHub-style heatmap visualizations, custom colors and shapes, real-time Firebase sync, and dark/light modes.",
+      "Habit tracking app with GitHub-style heatmap visualizations and real-time Firebase sync.",
     link: "https://marklyy.vercel.app/",
     type: "Habit Tracking / Personal Productivity",
     github: "https://github.com/timothy-okoduwa/markly",
@@ -90,7 +104,7 @@ const project = [
     name: "JSON2Table",
     domain: "json-2-table.vercel.app",
     description:
-      "Developer-friendly data explorer converting JSON, YAML, XML, CSV, and JS objects into clean interactive tables and visual relationship graphs.",
+      "Developer data explorer converting JSON, YAML, XML, and CSV into interactive tables and graphs.",
     link: "https://json-2-table.vercel.app/",
     type: "Developer Utility / Data Visualization",
     github: "https://github.com/timothy-okoduwa/json2table",
@@ -101,7 +115,7 @@ const project = [
     name: "DotSnap",
     domain: "dotsnap.netlify.app",
     description:
-      "Open-source developer tool to mask .env files so you can safely share configuration files without exposing secrets. CLI, web UI, and NPX support.",
+      "Open-source CLI and web tool to mask .env files so teams can share configs without leaking secrets.",
     link: "https://dotsnap.netlify.app/",
     type: "Developer Utility / Security Tool",
     github: "https://github.com/timothy-okoduwa/dotsnap",
@@ -112,7 +126,7 @@ const project = [
     name: "CommitDiff",
     domain: "commitdiff.vercel.app",
     description:
-      "AI-powered developer tool analyzing staged code changes to automatically generate conventional git commit messages in seconds via CLI and web UI.",
+      "AI-powered CLI and web tool that turns staged git diffs into clean conventional commit messages.",
     link: "https://commitdiff.vercel.app/",
     type: "AI Developer Tool",
     github: "https://github.com/timothy-okoduwa/commitdiff",
@@ -123,7 +137,7 @@ const project = [
     name: "Snippad",
     domain: "snippad.cloud",
     description:
-      "Collaborative code snippet vault for developers. Live editing, inline comments, access control, and real-time previews for HTML, CSS, JS, and React.",
+      "Collaborative code snippet vault with live editing, inline comments, and real-time React previews.",
     link: "https://snippad.cloud/",
     type: "Collaborative Code Vault / Developer Tool",
     github: "",
@@ -134,7 +148,7 @@ const project = [
     name: "WorkOnPro",
     domain: "play.google.com",
     description:
-      "Work order management and professional services marketplace. Connects companies with verified service professionals, tracks progress, and handles payments.",
+      "Services marketplace app connecting companies with vetted professionals and protected payments.",
     link: "https://play.google.com/store/apps/details?id=com.loveth.workonpro&hl=en",
     type: "Mobile App / Services Marketplace",
     github: "",
@@ -145,7 +159,7 @@ const project = [
     name: "EstateOne",
     domain: "play.google.com",
     description:
-      "Estate management system for property administrators to streamline visitor check-ins, maintenance requests, emergency alerts, and gate access control.",
+      "Mobile estate management app for visitor check-ins, maintenance requests, and gate access control.",
     link: "https://play.google.com/store/apps/details?id=com.estatemanage.app&hl=en",
     type: "Mobile App / Property Management",
     github: "",
@@ -156,7 +170,7 @@ const project = [
     name: "Original Aso Ebi",
     domain: "originalasoebi.com",
     description:
-      "E-commerce platform and mobile experience for Lagos Island's premier traditional and modern fabric retailer for weddings and cultural events.",
+      "Web and mobile e-commerce platform for Lagos Island's premier traditional fabric retailer.",
     link: "https://originalasoebi.com/",
     type: "Web & Mobile App / Fashion E-Commerce",
     github: "",
@@ -167,7 +181,7 @@ const project = [
     name: "Vestarplus Design System",
     domain: "vestarplus-design-system.vercel.app",
     description:
-      "Reusable UI component library for web applications featuring avatars, alerts, buttons, date pickers, and layout grids published on npm.",
+      "Reusable React UI component library published on npm with avatars, alerts, buttons, and date pickers.",
     link: "https://vestarplus-design-system.vercel.app/",
     type: "Design System / NPM Package",
     github: "",

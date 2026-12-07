@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0b0b0c" />
+  <rect x="0" y="54" width="64" height="10" fill="#e23b2e" />
+  <!-- Bold angled fountain/ballpoint pen silhouette -->
+  <g transform="translate(32 30) rotate(-32)">
+    <rect x="-22" y="-5" width="32" height="10" fill="#ece6d8" />
+    <rect x="-24" y="-5" width="4" height="10" fill="#f2d94e" />
+    <rect x="-4" y="-5" width="3" height="10" fill="#e23b2e" />
+    <polygon points="10,-5 24,0 10,5" fill="#f2d94e" />
+    <rect x="-20" y="-8" width="14" height="3" fill="#e23b2e" />
+  </g>
+</svg>

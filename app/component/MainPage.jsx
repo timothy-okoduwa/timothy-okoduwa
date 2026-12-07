@@ -1,368 +1,187 @@
 /** @format */
 "use client";
 
-import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import projectData from "./project";
-import CommandPalette from "./CommandPalette";
+import SiteNav from "./SiteNav";
+import SiteFooter from "./SiteFooter";
+import ProjectList from "./ProjectList";
 import NowPlaying from "./NowPlaying";
 
-// ─── Roman numeral helper for footer ──────────────────────────────────────────
-const getRomanYear = () => {
-  const year = new Date().getFullYear();
-  const map = [
-    [1000, "M"],
-    [900, "CM"],
-    [500, "D"],
-    [400, "CD"],
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let num = year;
-  let result = "";
-  for (const [val, letter] of map) {
-    while (num >= val) {
-      result += letter;
-      num -= val;
-    }
-  }
-  return result;
-};
+const ExternalArrowIcon = () => (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M7 17 17 7" />
+    <path d="M7 7h10v10" />
+  </svg>
+);
+
+const LayersIcon = () => (
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="inline-icon"
+    aria-hidden="true"
+  >
+    <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+    <path d="M2 17l10 5 10-5" />
+    <path d="M2 12l10 5 10-5" />
+  </svg>
+);
+
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://github.com/timothy-okoduwa" },
+  { label: "Email", href: "mailto:timothyokoduwa4@gmail.com" },
+  { label: "Twitter", href: "https://x.com/TimothyOkoduwa" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/timothy-okoduwa-b4771b293/",
+  },
+];
 
 export default function MainPage() {
-  const [activeTab, setActiveTab] = useState("all");
-  const [cmdOpen, setCmdOpen] = useState(false);
-
-  // Keyboard shortcut listener for Cmd+K / Ctrl+K
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        setCmdOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Filter projects by category
-  const filteredProjects = projectData.filter((item) => {
-    if (activeTab === "all") return true;
-    if (activeTab === "featured") return item.featured;
-    if (activeTab === "saas")
-      return (
-        item.type.toLowerCase().includes("saas") ||
-        item.type.toLowerCase().includes("security")
-      );
-    if (activeTab === "tools")
-      return (
-        item.type.toLowerCase().includes("tool") ||
-        item.type.toLowerCase().includes("cli") ||
-        item.type.toLowerCase().includes("open source")
-      );
-    if (activeTab === "mobile")
-      return (
-        item.type.toLowerCase().includes("mobile") ||
-        item.type.toLowerCase().includes("app")
-      );
-    return true;
-  });
+  const featuredProjects = projectData.slice(0, 5);
 
   return (
-    <div className="portfolio-container">
-      {/* ─── Top Navigation ─────────────────────────────────────────────────── */}
-      <nav className="portfolio-nav">
-        <button
-          onClick={() => {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="nav-link active"
-        >
-          Home
-        </button>
-        <span className="nav-sep" aria-hidden="true">
-          /
-        </span>
-        <button
-          onClick={() => {
-            document
-              .getElementById("section-projects")
-              ?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="nav-link"
-        >
-          Projects
-        </button>
-        <span className="nav-sep" aria-hidden="true">
-          /
-        </span>
-        <button
-          onClick={() => setCmdOpen(true)}
-          className="cmd-btn"
-          title="Search (Cmd+K)"
-        >
-          ⌘K
-        </button>
-      </nav>
+    <div className="site-shell">
+      <SiteNav />
 
-      {/* ─── Header / Hero Section ────────────────────────────────────────── */}
-      <header className="header-section">
-        <h1 className="header-title">Timothy Okoduwa</h1>
-        <p className="header-role">Software Engineer</p>
+      <main className="site-main">
+        {/* ─── Hero / Intro ─────────────────────────────────────────────── */}
+        <header className="intro">
+          <h1 className="intro-title" data-breaker-trigger="true">
+            Timothy Okoduwa<span className="text-accent">.</span>
+          </h1>
 
-        <p className="header-bio">
-          Creator of{" "}
-          <a
-            href="https://www.usefreedom.top/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-project-link"
-          >
-            <span className="logo-box">
-              <img
-                src="/freedom.png"
-                alt="Freedom"
-                className="inline-icon"
-                style={{
-                  objectFit: "contain",
-                  borderRadius: "2px",
-                }}
-              />
-            </span>
-            <span>Freedom</span>
-          </a>
-          ,{" "}
-          <a
-            href="https://usecloak.top/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-project-link"
-          >
-            <span className="logo-box">
-              <img
-                src="/cloak.png"
-                alt="Cloak"
-                className="inline-icon"
-                style={{
-                  objectFit: "contain",
-                  borderRadius: "2px",
-                }}
-              />
-            </span>
-            <span>Cloak</span>
-          </a>
-          ,{" "}
-          <a
-            href="https://canvoo.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-project-link"
-          >
-            <span className="logo-box">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="inline-icon"
+          <p className="intro-bio">
+            Software engineer. I make things for the web, macOS, and beyond.
+            Creator of{" "}
+            <a
+              href="https://inkkclash.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <img src="/inkclash.svg" alt="" className="inline-icon" />
+              </span>
+              <span className="inline-project-link-text">InkClash</span>
+            </a>
+            ,{" "}
+            <a
+              href="https://www.usefreedom.top/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <img src="/freedom.png" alt="" className="inline-icon" />
+              </span>
+              <span className="inline-project-link-text">Freedom</span>
+            </a>
+            ,{" "}
+            <a
+              href="https://usecloak.top/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <img src="/cloak.png" alt="" className="inline-icon" />
+              </span>
+              <span className="inline-project-link-text">Cloak</span>
+            </a>
+            , and{" "}
+            <a
+              href="https://canvoo.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <LayersIcon />
+              </span>
+              <span className="inline-project-link-text">Canvoo</span>
+            </a>
+            .
+          </p>
+
+          <div className="social-links" aria-label="Find me online">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={s.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                className="social-link"
               >
-                <path
-                  d="M12 2L2 7l10 5 10-5-10-5Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M2 17l10 5 10-5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M2 12l10 5 10-5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span>Canvoo</span>
-          </a>
-          , and{" "}
-          <a
-            href="https://vaultenvv.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-project-link"
-          >
-            <span className="logo-box">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="inline-icon"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </span>
-            <span>VaultEnv</span>
-          </a>
-          .
-          <span className="header-bio-focus">
-            Focused on developer tools, security utilities, macOS apps, and high-craft web software.
-          </span>
-        </p>
-
-        {/* Social Links */}
-        <div className="social-links">
-          <a
-            href="https://github.com/timothy-okoduwa"
-            target="_blank"
-            rel="noreferrer"
-            className="social-link"
-          >
-            GitHub
-          </a>
-          <span className="nav-sep" aria-hidden="true">
-            ·
-          </span>
-          <a
-            href="mailto:timothyokoduwa4@gmail.com"
-            target="_blank"
-            rel="noreferrer"
-            className="social-link"
-          >
-            Email
-          </a>
-          <span className="nav-sep" aria-hidden="true">
-            ·
-          </span>
-          <a
-            href="https://x.com/TimothyOkoduwa"
-            target="_blank"
-            rel="noreferrer"
-            className="social-link"
-          >
-            Twitter
-          </a>
-          <span className="nav-sep" aria-hidden="true">
-            ·
-          </span>
-          <a
-            href="https://www.linkedin.com/in/timothy-okoduwa-b4771b293/"
-            target="_blank"
-            rel="noreferrer"
-            className="social-link"
-          >
-            LinkedIn
-          </a>
-        </div>
-
-        {/* Live Spotify / YouTube Music Player */}
-        <NowPlaying />
-      </header>
-
-      {/* ─── Projects Section ─────────────────────────────────────────────── */}
-      <section id="section-projects">
-        <div className="projects-header-row">
-          <h2 className="projects-title">Projects</h2>
-
-          {/* Filter Tabs */}
-          <div className="filter-tabs">
-            {[
-              { id: "all", label: "All" },
-              { id: "featured", label: "Featured" },
-              { id: "saas", label: "SaaS & Security" },
-              { id: "tools", label: "Developer Tools" },
-              { id: "mobile", label: "Mobile Apps" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`filter-tab ${activeTab === tab.id ? "active" : ""}`}
-              >
-                {tab.label}
-              </button>
+                <span>{s.label}</span>
+                <ExternalArrowIcon />
+              </a>
             ))}
           </div>
-        </div>
 
-        <ul className="projects-list">
-          {filteredProjects.map((p, index) => (
-            <li key={index} className="project-item">
+          <NowPlaying />
+        </header>
+
+        {/* ─── Bio / About Section ──────────────────────────────────────── */}
+        <section className="about-section">
+          <h2 className="section-heading">A little about me</h2>
+          <div className="about-copy">
+            <p>
+              It’s been about 10 years since I first started coding, and 6 of
+              those professionally. Whenever an idea pops into my head, I
+              usually can’t leave it alone—which is how I end up{" "}
+              <Link href="/projects" className="inline-text-link">
+                building so many things
+              </Link>
+              .
+            </p>
+            <p>
+              Off the keyboard, I keep things pretty low-key: listening to{" "}
               <a
-                href={p.link}
+                href="https://powfu.store/"
                 target="_blank"
                 rel="noreferrer"
-                className="project-card"
+                className="inline-text-link"
               >
-                <div className="project-card-top">
-                  <div className="project-meta-left">
-                    <span className="project-name">{p.name}</span>
-                    {p.featured && (
-                      <span className="badge-featured">Featured</span>
-                    )}
-                    <span className="project-domain">{p.domain}</span>
-                  </div>
-                  <span className="project-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-
-                <p className="project-desc">{p.description}</p>
-
-                {(p.github || p.npm) && (
-                  <div className="project-tags">
-                    {p.github && (
-                      <span className="project-tag-link">
-                        <span>GitHub</span>
-                        <span style={{ fontSize: "10px" }}>↗</span>
-                      </span>
-                    )}
-                    {p.npm && (
-                      <span className="project-tag-link">
-                        <span>npm</span>
-                        <span style={{ fontSize: "10px" }}>↗</span>
-                      </span>
-                    )}
-                  </div>
-                )}
+                Powfu
               </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+              , watching cooking videos on YouTube, and going out with my
+              girlfriend. I genuinely just love fixing things.
+            </p>
+          </div>
+        </section>
 
-      {/* ─── Footer ───────────────────────────────────────────────────────── */}
-      <footer className="footer">
-        <p className="footer-copy">© {getRomanYear()} · Timothy Okoduwa</p>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="back-to-top"
-        >
-          ↑ Back to top
-        </button>
-      </footer>
+        {/* ─── Projects Section ─────────────────────────────────────────── */}
+        <section className="projects-section">
+          <h2 className="section-heading">Projects</h2>
+          <ProjectList projects={featuredProjects} />
 
-      {/* ─── Command Palette Modal ───────────────────────────────────────────── */}
-      {cmdOpen && (
-        <CommandPalette projects={projectData} onClose={() => setCmdOpen(false)} />
-      )}
+          <div className="more-projects-wrap">
+            <Link href="/projects" className="more-projects-link">
+              More projects →
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
     </div>
   );
 }
