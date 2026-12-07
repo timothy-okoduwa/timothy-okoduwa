@@ -8,7 +8,7 @@ import ProjectList from "../component/ProjectList";
 export const metadata = {
   title: "Projects",
   description:
-    "Projects built by Timothy Okoduwa — games, developer tools, macOS apps, SaaS, and open-source utilities.",
+    "Projects built by Timothy Okoduwa — games, developer tools, macOS apps, SaaS, and open-source utilities..",
 };
 
 export default function ProjectsPage() {
