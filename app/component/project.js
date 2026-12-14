@@ -2,6 +2,28 @@
 
 const project = [
   {
+    name: "Billio",
+    domain: "billioo.vercel.app",
+    description:
+      "Smart invoicing and expense tracker — draft branded PDF invoices with AI, scan receipts, and send shareable payment links.",
+    link: "https://billioo.vercel.app/",
+    type: "SaaS / Invoicing & Expense Tracker",
+    github: "",
+    npm: "",
+    featured: true,
+  },
+  {
+    name: "Markly",
+    domain: "marklyy.vercel.app",
+    description:
+      "Calm, mobile-first habit and cycle tracker PWA with weekly insights, streaks, and gentle reminders.",
+    link: "https://marklyy.vercel.app/",
+    type: "Habit & Cycle Tracker PWA",
+    github: "https://github.com/timothy-okoduwa/markly",
+    npm: "",
+    featured: true,
+  },
+  {
     name: "InkClash",
     domain: "inkkclash.vercel.app",
     description:
@@ -43,7 +65,7 @@ const project = [
     type: "Open Source / Design Tool",
     github: "https://github.com/timothy-okoduwa/Canvo",
     npm: "",
-    featured: true,
+    featured: false,
   },
   {
     name: "VaultEnv",
@@ -54,7 +76,7 @@ const project = [
     type: "Open Source / Developer Tool & CLI",
     github: "https://github.com/timothy-okoduwa/vaultenv",
     npm: "https://www.npmjs.com/package/vaultenv-cli",
-    featured: true,
+    featured: false,
   },
   {
     name: "ChatWot",
@@ -86,17 +108,6 @@ const project = [
     link: "https://shipmeter.vercel.app/",
     type: "Developer Productivity / Analytics SaaS",
     github: "https://github.com/timothy-okoduwa/shipmeter",
-    npm: "",
-    featured: false,
-  },
-  {
-    name: "Markly",
-    domain: "marklyy.vercel.app",
-    description:
-      "Habit tracking app with GitHub-style heatmap visualizations and real-time Firebase sync.",
-    link: "https://marklyy.vercel.app/",
-    type: "Habit Tracking / Personal Productivity",
-    github: "https://github.com/timothy-okoduwa/markly",
     npm: "",
     featured: false,
   },

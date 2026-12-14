@@ -21,7 +21,7 @@ export const metadata = {
     template: "%s • Timothy Okoduwa",
   },
   description:
-    "Software engineer. Creator of InkClash, Freedom, Cloak, Canvoo, and VaultEnv.",
+    "Software engineer. Creator of Billio, Markly, InkClash, Freedom, and Cloak.",
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23a855f7'/></svg>",
   },

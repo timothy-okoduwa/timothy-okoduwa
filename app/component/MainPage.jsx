@@ -25,25 +25,6 @@ const ExternalArrowIcon = () => (
   </svg>
 );
 
-const LayersIcon = () => (
-  <svg
-    width="11"
-    height="11"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="inline-icon"
-    aria-hidden="true"
-  >
-    <path d="M12 2 2 7l10 5 10-5-10-5Z" />
-    <path d="M2 17l10 5 10-5" />
-    <path d="M2 12l10 5 10-5" />
-  </svg>
-);
-
 const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/timothy-okoduwa" },
   { label: "Email", href: "mailto:timothyokoduwa4@gmail.com" },
@@ -51,6 +32,10 @@ const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/timothy-okoduwa-b4771b293/",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/timothy_okoduwa/",
   },
 ];
 
@@ -71,6 +56,30 @@ export default function MainPage() {
           <p className="intro-bio">
             Software engineer. I make things for the web, macOS, and beyond.
             Creator of{" "}
+            <a
+              href="https://billioo.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <img src="/billio.svg" alt="" className="inline-icon" />
+              </span>
+              <span className="inline-project-link-text">Billio</span>
+            </a>
+            ,{" "}
+            <a
+              href="https://marklyy.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-project-link"
+            >
+              <span className="logo-box">
+                <img src="/markly.svg" alt="" className="inline-icon" />
+              </span>
+              <span className="inline-project-link-text">Markly</span>
+            </a>
+            ,{" "}
             <a
               href="https://inkkclash.vercel.app/"
               target="_blank"
@@ -94,7 +103,7 @@ export default function MainPage() {
               </span>
               <span className="inline-project-link-text">Freedom</span>
             </a>
-            ,{" "}
+            , and{" "}
             <a
               href="https://usecloak.top/"
               target="_blank"
@@ -105,18 +114,6 @@ export default function MainPage() {
                 <img src="/cloak.png" alt="" className="inline-icon" />
               </span>
               <span className="inline-project-link-text">Cloak</span>
-            </a>
-            , and{" "}
-            <a
-              href="https://canvoo.vercel.app/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-project-link"
-            >
-              <span className="logo-box">
-                <LayersIcon />
-              </span>
-              <span className="inline-project-link-text">Canvoo</span>
             </a>
             .
           </p>
